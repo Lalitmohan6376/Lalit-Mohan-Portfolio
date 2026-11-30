@@ -1,0 +1,610 @@
+/* =========================================
+   CONTACT SECTION — WARM LUXURY GLASS
+========================================= */
+
+.contact {
+  position: relative;
+  width: 100%;
+  padding: 95px 0 115px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 25%, rgba(249, 115, 22, 0.12), transparent 30%),
+    radial-gradient(circle at 88% 75%, rgba(168, 85, 247, 0.12), transparent 30%),
+    #0e0c16;
+}
+
+.contact-container {
+  width: min(1000px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-box {
+  position: relative;
+  padding: 44px 40px;
+  background: rgba(26, 20, 38, 0.72);
+  border: 1px solid rgba(255, 240, 250, 0.1);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.contact-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.contact-glow-one {
+  width: 320px;
+  height: 320px;
+  top: -100px;
+  right: -100px;
+  background: rgba(249, 115, 22, 0.15);
+}
+
+.contact-glow-two {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -100px;
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.contact-content {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #fb923c;
+}
+
+.contact-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 8px #f97316;
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.contact-heading strong {
+  background: linear-gradient(135deg, #fb923c, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-description {
+  font-size: 1rem;
+  color: #cbd5e1;
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+/* Contact Buttons Grid */
+.contact-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.contact-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 240, 250, 0.08);
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.button-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.button-text {
+  flex: 1;
+  font-size: 0.84rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.button-text small {
+  display: block;
+  font-size: 0.65rem;
+  color: #8e8499;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.button-arrow {
+  color: #8e8499;
+  font-size: 0.88rem;
+  transition: all var(--transition-fast);
+}
+
+/* BRAND HOVER COLORS (AS REQUESTED) */
+/* GitHub -> Black */
+.github-button:hover {
+  background: #18181b !important;
+  border-color: #52525b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+}
+
+.github-button:hover .button-icon {
+  background: #27272a;
+  transform: scale(1.08);
+}
+
+.github-button:hover .button-arrow {
+  color: #fff;
+  transform: translate(3px, -3px) rotate(8deg);
+}
+
+/* LinkedIn -> LinkedIn Blue */
+.linkedin-button:hover {
+  background: #0a66c2 !important;
+  border-color: #38bdf8 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(10, 102, 194, 0.5);
+}
+
+.linkedin-button:hover .button-icon {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.linkedin-button:hover .button-arrow,
+.linkedin-button:hover small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.linkedin-button:hover .button-arrow {
+  transform: translate(3px, -3px) rotate(8deg);
+}
+
+/* LeetCode -> LeetCode Orange */
+.leetcode-button:hover {
+  background: #ffa116 !important;
+  border-color: #fde047 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(255, 161, 22, 0.5);
+}
+
+.leetcode-button:hover .button-icon {
+  background: rgba(0, 0, 0, 0.2);
+  transform: scale(1.08);
+}
+
+.leetcode-button:hover .button-arrow,
+.leetcode-button:hover small {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.leetcode-button:hover .button-arrow {
+  transform: translate(3px, -3px) rotate(8deg);
+}
+
+/* Resume -> Purple */
+.resume-button:hover,
+.resume-button.active {
+  background: #7c3aed !important;
+  border-color: #c084fc !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.5);
+}
+
+.resume-button:hover .button-icon,
+.resume-button.active .button-icon {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+.resume-button:hover .button-arrow {
+  transform: translateY(2px);
+}
+
+/* Resume Drawer */
+.resume-graph {
+  padding: 22px;
+  margin-bottom: 26px;
+  background: rgba(18, 14, 28, 0.85);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 16px;
+  animation: drawerFade 0.25s ease-out;
+}
+
+@keyframes drawerFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resume-graph-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #c084fc;
+}
+
+.resume-graph-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.resume-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.resume-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all var(--transition-fast);
+}
+
+.resume-node:hover {
+  background: rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.45);
+  transform: translateY(-2px);
+}
+
+.resume-node-icon {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #c084fc;
+}
+
+.resume-node-content strong {
+  display: block;
+  font-size: 0.86rem;
+  color: #fff;
+}
+
+.resume-node-content small {
+  display: block;
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.resume-node-arrow {
+  color: #fb923c;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* Footer info */
+.contact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 115, 22, 0.15);
+  color: #fb923c;
+  font-size: 0.9rem;
+}
+
+.contact-email small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #8e8499;
+  letter-spacing: 0.08em;
+}
+
+.contact-email a {
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+.contact-email a:hover {
+  color: #fb923c;
+}
+
+.copy-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #fed7aa;
+  background: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: #f97316;
+  color: #fff;
+}
+
+.contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+@media (max-width: 768px) {
+  .contact-box {
+    padding: 26px 18px;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   LIGHT THEME OVERRIDES FOR CONTACT
+========================================= */
+[data-theme="white-glass"] .contact-box {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 20px 50px rgba(100, 116, 139, 0.15) !important;
+}
+
+[data-theme="white-glass"] .contact-label {
+  color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .contact-heading {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .contact-description {
+  color: #334155 !important;
+}
+
+[data-theme="white-glass"] .contact-button {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .contact-button .button-icon {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="white-glass"] .contact-button .button-text {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .contact-button .button-text small {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .contact-button .button-arrow {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .contact-button:hover {
+  box-shadow: 0 8px 24px rgba(100, 116, 139, 0.25) !important;
+}
+
+/* Hover overrides for Light Mode */
+[data-theme="white-glass"] .github-button:hover {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+}
+[data-theme="white-glass"] .github-button:hover .button-icon {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .github-button:hover .button-text {
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .github-button:hover .button-text small {
+  color: #94a3b8 !important;
+}
+[data-theme="white-glass"] .github-button:hover .button-arrow {
+  color: #ffffff !important;
+}
+
+[data-theme="white-glass"] .linkedin-button:hover {
+  background: #0a66c2 !important;
+  border-color: #0a66c2 !important;
+}
+[data-theme="white-glass"] .linkedin-button:hover .button-icon {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .linkedin-button:hover .button-text {
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .linkedin-button:hover .button-text small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme="white-glass"] .linkedin-button:hover .button-arrow {
+  color: #ffffff !important;
+}
+
+[data-theme="white-glass"] .leetcode-button:hover {
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+}
+[data-theme="white-glass"] .leetcode-button:hover .button-icon {
+  background: rgba(0, 0, 0, 0.2) !important;
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .leetcode-button:hover .button-text {
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .leetcode-button:hover .button-text small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme="white-glass"] .leetcode-button:hover .button-arrow {
+  color: #ffffff !important;
+}
+
+[data-theme="white-glass"] .resume-button:hover,
+[data-theme="white-glass"] .resume-button.active {
+  background: #7c3aed !important;
+  border-color: #7c3aed !important;
+}
+[data-theme="white-glass"] .resume-button:hover .button-icon,
+[data-theme="white-glass"] .resume-button.active .button-icon {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .resume-button:hover .button-text,
+[data-theme="white-glass"] .resume-button.active .button-text {
+  color: #ffffff !important;
+}
+[data-theme="white-glass"] .resume-button:hover .button-text small,
+[data-theme="white-glass"] .resume-button.active .button-text small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+[data-theme="white-glass"] .resume-button:hover .button-arrow,
+[data-theme="white-glass"] .resume-button.active .button-arrow {
+  color: #ffffff !important;
+}
+
+/* Resume Drawer in Light Mode */
+[data-theme="white-glass"] .resume-graph {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 30px rgba(100, 116, 139, 0.12) !important;
+}
+
+[data-theme="white-glass"] .resume-graph-heading span:nth-child(2) {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .resume-node {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .resume-node-icon {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .resume-node-content strong {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .resume-node-content small {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .resume-node:hover {
+  background: #ffffff !important;
+  border-color: #7c3aed !important;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2) !important;
+}
+
+[data-theme="white-glass"] .contact-email small {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .contact-email a {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .contact-email a:hover {
+  color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .copy-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .copy-btn:hover {
+  background: #ea580c !important;
+  color: #ffffff !important;
+}
+
+[data-theme="white-glass"] .contact-status {
+  color: #475569 !important;
+}

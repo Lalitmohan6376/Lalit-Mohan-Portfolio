@@ -1,0 +1,32 @@
+.app {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+main {
+  width: 100%;
+}
+
+section {
+  scroll-margin-top: 85px;
+}
+
+.footer {
+  padding: 30px 20px;
+  text-align: center;
+  background: #080b16;
+  color: #8991a7;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #64748b;
+}

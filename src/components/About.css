@@ -1,0 +1,93 @@
+/* =========================================
+   ABOUT SECTION — WARM LUXURY GLASS
+========================================= */
+
+.about-section {
+  position: relative;
+  width: 100%;
+  padding: 95px 0 105px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(249, 115, 22, 0.12), transparent 32%),
+    radial-gradient(circle at 90% 70%, rgba(168, 85, 247, 0.12), transparent 30%),
+    #0d0b14;
+}
+
+.about-container {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.about-heading {
+  margin-bottom: 36px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.about-intro p {
+  font-size: 1.02rem;
+  color: var(--text-body);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* Highlights Grid */
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-highlight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: rgba(28, 22, 42, 0.65);
+  border: 1px solid rgba(255, 240, 250, 0.09);
+  transition: all var(--transition-smooth);
+}
+
+.about-highlight-card:hover {
+  background: rgba(42, 32, 64, 0.85);
+  border-color: rgba(249, 115, 22, 0.45);
+  transform: translateX(8px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 20px rgba(249, 115, 22, 0.12);
+}
+
+.highlight-number {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fb923c;
+  opacity: 0.9;
+}
+
+.about-highlight-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.about-highlight-card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

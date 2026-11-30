@@ -1,0 +1,312 @@
+/* =========================================
+   ENGINEERING JOURNEY — LUXURY GLASS
+========================================= */
+
+.journey-section {
+  position: relative;
+  width: 100%;
+  padding: 90px 0 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 25%, rgba(168, 85, 247, 0.1), transparent 35%),
+    radial-gradient(circle at 90% 75%, rgba(249, 115, 22, 0.1), transparent 35%),
+    #0d0b16;
+  transition: background 0.4s ease;
+}
+
+.journey-container {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.journey-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.journey-canvas {
+  padding: 32px;
+  border-radius: 24px;
+}
+
+/* Step Bar */
+.journey-step-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+}
+
+.journey-track-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  text-align: center;
+}
+
+.journey-track-step:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(249, 115, 22, 0.4);
+  transform: translateY(-2px);
+}
+
+.journey-track-step.selected {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: var(--accent-amber);
+  box-shadow: 0 4px 18px rgba(249, 115, 22, 0.25);
+  transform: translateY(-3px);
+}
+
+.step-bubble {
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: monospace;
+  color: #94a3b8;
+}
+
+.journey-track-step.selected .step-bubble {
+  color: var(--accent-amber);
+}
+
+.step-track-icon {
+  font-size: 1.25rem;
+}
+
+.step-track-phase {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  line-height: 1.2;
+}
+
+/* Detail Card */
+.journey-detail-card {
+  padding: 24px;
+  background: rgba(14, 11, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.detail-phase-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.detail-title {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.detail-institute {
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.highlight-grade {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.detail-step-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: #cbd5e1;
+  flex-shrink: 0;
+}
+
+.detail-summary-text {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* Detail Grid */
+.detail-body-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.detail-body-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.col-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.skills-pill-wrap {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.journey-skill-pill {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-weight: 500;
+}
+
+.milestone-highlight-box {
+  padding: 14px 16px;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  border-radius: 12px;
+}
+
+.outcome-text {
+  font-size: 0.84rem;
+  color: #fed7aa;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.outcome-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* =========================================
+   LIGHT / FROSTED THEME HIGH-CONTRAST OVERRIDES
+========================================= */
+
+[data-theme="white-glass"] .journey-section {
+  background: radial-gradient(circle at 10% 25%, rgba(168, 85, 247, 0.08), transparent 35%),
+              radial-gradient(circle at 90% 75%, rgba(249, 115, 22, 0.08), transparent 35%),
+              #f8fafc !important;
+}
+
+[data-theme="white-glass"] .journey-canvas {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 12px 35px rgba(100, 116, 139, 0.12) !important;
+}
+
+[data-theme="white-glass"] .journey-step-bar {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="white-glass"] .journey-track-step {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="white-glass"] .journey-track-step:hover {
+  border-color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .journey-track-step.selected {
+  background: rgba(249, 115, 22, 0.15) !important;
+  border-color: #ea580c !important;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25) !important;
+}
+
+[data-theme="white-glass"] .step-track-phase {
+  color: #334155 !important;
+}
+
+[data-theme="white-glass"] .journey-track-step.selected .step-track-phase {
+  color: #ea580c !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="white-glass"] .journey-detail-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 4px 15px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .detail-header {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="white-glass"] .detail-title {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .detail-institute,
+[data-theme="white-glass"] .col-label {
+  color: #475569 !important;
+}
+
+[data-theme="white-glass"] .detail-summary-text {
+  color: #334155 !important;
+}
+
+[data-theme="white-glass"] .detail-step-badge {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .journey-skill-pill {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+[data-theme="white-glass"] .milestone-highlight-box {
+  background: rgba(249, 115, 22, 0.08) !important;
+  border-color: rgba(249, 115, 22, 0.25) !important;
+}
+
+[data-theme="white-glass"] .outcome-text {
+  color: #9a3412 !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 768px) {
+  .journey-step-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .detail-body-grid {
+    grid-template-columns: 1fr;
+  }
+}

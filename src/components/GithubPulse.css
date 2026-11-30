@@ -1,0 +1,497 @@
+/* =========================================
+   GITHUB TECHNICAL PULSE — HIGH CONTRAST & LUXURY
+========================================= */
+
+.pulse-section {
+  position: relative;
+  width: 100%;
+  padding: 90px 0 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 30%, rgba(249, 115, 22, 0.09), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(168, 85, 247, 0.09), transparent 35%),
+    #0c0a13;
+  transition: background 0.4s ease;
+}
+
+.pulse-container {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.pulse-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.pulse-card {
+  padding: 32px;
+  border-radius: 24px;
+}
+
+/* Header Row */
+.pulse-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+}
+
+.pulse-user-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pulse-avatar-bubble {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
+}
+
+.online-indicator {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #0e0c16;
+}
+
+.pulse-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.pulse-username {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.verified-badge {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-weight: 600;
+}
+
+.pulse-role {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+/* High Contrast Visit Button (Solid Gradient, Crisp Pure White Text) */
+.pulse-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #ffffff !important;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(249, 115, 22, 0.4);
+  transition: all var(--transition-smooth);
+  flex-shrink: 0;
+}
+
+.pulse-visit-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.55);
+  color: #ffffff !important;
+}
+
+.pulse-visit-btn .btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.pulse-visit-btn:hover .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* KPI Grid */
+.pulse-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pulse-kpi-item {
+  padding: 18px 22px;
+  background: rgba(14, 11, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.kpi-sub {
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.text-amber {
+  color: #f97316;
+}
+
+.text-emerald {
+  color: #10b981;
+}
+
+/* Languages */
+.language-meter-block {
+  padding: 20px 22px;
+  background: rgba(14, 11, 22, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  margin-bottom: 26px;
+}
+
+.meter-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.meter-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legend-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.multi-progress-bar {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-slice {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* Repos Hub */
+.repos-hub-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hub-tabs-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.category-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.category-tab-btn.active {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%);
+  border-color: var(--accent-amber);
+  color: #fed7aa;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.2);
+}
+
+.category-desc-text {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+/* Repo Cards */
+.repo-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.simple-repo-card {
+  padding: 18px;
+  background: rgba(14, 11, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: all var(--transition-smooth);
+}
+
+.simple-repo-card:hover {
+  background: rgba(26, 20, 38, 0.9);
+  border-color: rgba(249, 115, 22, 0.45);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.repo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.repo-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.repo-link-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fed7aa;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.repo-link-btn:hover {
+  background: #f97316;
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.repo-desc {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.repo-tech-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.repo-tag {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* =========================================
+   LIGHT / FROSTED THEME HIGH-CONTRAST OVERRIDES
+========================================= */
+
+[data-theme="white-glass"] .pulse-section {
+  background: radial-gradient(circle at 15% 30%, rgba(249, 115, 22, 0.08), transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(168, 85, 247, 0.08), transparent 35%),
+    #f8fafc !important;
+}
+
+[data-theme="white-glass"] .pulse-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 12px 35px rgba(100, 116, 139, 0.12) !important;
+}
+
+[data-theme="white-glass"] .pulse-header-row {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="white-glass"] .pulse-username,
+[data-theme="white-glass"] .repo-name {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .pulse-role,
+[data-theme="white-glass"] .category-desc-text,
+[data-theme="white-glass"] .kpi-sub,
+[data-theme="white-glass"] .kpi-label,
+[data-theme="white-glass"] .hub-title,
+[data-theme="white-glass"] .meter-title {
+  color: #475569 !important;
+}
+
+[data-theme="white-glass"] .repo-desc {
+  color: #334155 !important;
+}
+
+/* SOLID HIGH-CONTRAST BUTTON IN LIGHT THEME */
+[data-theme="white-glass"] .pulse-visit-btn {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(234, 88, 12, 0.35) !important;
+}
+
+[data-theme="white-glass"] .pulse-visit-btn span {
+  color: #ffffff !important;
+}
+
+[data-theme="white-glass"] .pulse-visit-btn:hover {
+  background: linear-gradient(135deg, #c2410c 0%, #9a3412 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.5) !important;
+}
+
+[data-theme="white-glass"] .pulse-kpi-item,
+[data-theme="white-glass"] .language-meter-block,
+[data-theme="white-glass"] .simple-repo-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 4px 15px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .category-tab-btn {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .category-tab-btn.active {
+  background: linear-gradient(135deg, #ea580c, #c2410c) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3) !important;
+}
+
+[data-theme="white-glass"] .repo-tag {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  color: #334155 !important;
+}
+
+[data-theme="white-glass"] .repo-link-btn {
+  background: rgba(234, 88, 12, 0.12) !important;
+  border-color: rgba(234, 88, 12, 0.3) !important;
+  color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .repo-link-btn:hover {
+  background: #ea580c !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 640px) {
+  .pulse-card {
+    padding: 20px 16px;
+  }
+
+  .pulse-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

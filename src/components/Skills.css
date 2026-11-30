@@ -1,0 +1,626 @@
+/* =========================================
+   SKILLS SECTION — TRUE BRANCHING TREE GRAPH
+   Root (AI) -> Categories -> Sub-Cluster Forks -> Leaf Nodes
+========================================= */
+
+.skills-section {
+  position: relative;
+  width: 100%;
+  padding: 95px 0 115px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(168, 85, 247, 0.12), transparent 32%),
+    radial-gradient(circle at 86% 78%, rgba(249, 115, 22, 0.11), transparent 30%),
+    #0d0b14;
+}
+
+.skills-container {
+  width: min(1280px, calc(100% - 40px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.skills-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 40px;
+}
+
+/* Tree Main Graph Container */
+.skills-tree-graph {
+  padding: 44px 28px 52px;
+  background: rgba(24, 18, 36, 0.78);
+  border: 1px solid rgba(255, 240, 250, 0.1);
+  border-radius: 28px;
+  position: relative;
+  overflow: visible;
+}
+
+/* =========================================
+   LEVEL 1: ROOT NODE (TOP CENTER)
+========================================= */
+
+.tree-level-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.root-node-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 26px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(168, 85, 247, 0.24));
+  border: 2px solid rgba(249, 115, 22, 0.5);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(249, 115, 22, 0.25);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-smooth);
+}
+
+.root-node-card:hover,
+.root-node-card.active {
+  border-color: #f97316;
+  box-shadow: 0 14px 42px rgba(0, 0, 0, 0.65), 0 0 40px rgba(249, 115, 22, 0.4);
+  transform: translateY(-2px);
+}
+
+.root-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f97316, #a855f7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.45);
+}
+
+.root-badge-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.root-badge-text small {
+  font-size: 0.74rem;
+  color: #fed7aa;
+}
+
+.root-toggle-symbol {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fb923c;
+  margin-left: 8px;
+  transition: transform var(--transition-fast);
+}
+
+/* Glowing Vertical Trunk Line down from Root */
+.tree-trunk-line {
+  width: 3px;
+  height: 38px;
+  background: linear-gradient(to bottom, #f97316, #a855f7);
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.45);
+  margin: 0 auto;
+}
+
+/* =========================================
+   LEVEL 2: HORIZONTAL DISTRIBUTION LINE & BRANCHES
+========================================= */
+
+.tree-level-branches-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Horizontal Crossbar connecting category branches */
+.tree-branches-crossbar {
+  width: calc(100% - 100px);
+  max-width: 1100px;
+  height: 3px;
+  margin: 0 auto;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(249, 115, 22, 0.85) 10%,
+      #a855f7 50%,
+      rgba(249, 115, 22, 0.85) 90%,
+      transparent 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+
+@keyframes crossbarShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Category Branches Layout */
+.tree-category-branches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px 20px;
+  margin-top: -1px;
+  padding: 0 10px;
+}
+
+.branch-column {
+  flex: 1 1 230px;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: all var(--transition-smooth);
+}
+
+.branch-column.open {
+  flex: 1 1 380px;
+  max-width: 540px;
+}
+
+/* Stem connecting crossbar down to category node */
+.branch-connect-stem {
+  width: 2px;
+  height: 24px;
+  background: #a855f7;
+  margin: 0 auto;
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.branch-column:hover .branch-connect-stem,
+.branch-column.open .branch-connect-stem {
+  background: #f97316;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+}
+
+/* Category Node Card */
+.category-branch-node {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(36, 27, 54, 0.85);
+  border: 1px solid rgba(255, 240, 250, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+  z-index: 3;
+}
+
+.category-branch-node:hover {
+  background: rgba(48, 36, 72, 0.95);
+  border-color: rgba(249, 115, 22, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 20px rgba(249, 115, 22, 0.2);
+}
+
+.category-branch-node.active {
+  border-color: #f97316;
+  background: rgba(44, 32, 66, 0.96);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(249, 115, 22, 0.25);
+}
+
+.branch-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.branch-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.branch-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.branch-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.branch-badge {
+  font-size: 0.7rem;
+  color: #fed7aa;
+  font-weight: 500;
+}
+
+/* Refined Compact Plus Button (24px) */
+.branch-plus-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fed7aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.category-branch-node:hover .branch-plus-btn,
+.category-branch-node.active .branch-plus-btn {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   LEVEL 3: TREE GRAPH BRANCHING SUB-NODES
+   (Horizontal forks & multi-tier tree, NOT stacked!)
+========================================= */
+
+.branch-tree-expansion {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  margin-top: 2px;
+  animation: branchUnfold 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes branchUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Vertical stem dropping down from parent category */
+.tree-stem-drop {
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, #f97316, #a855f7);
+  box-shadow: 0 0 6px rgba(249, 115, 22, 0.4);
+  margin: 0 auto;
+  transform-origin: top;
+  animation: stemDropAnim 0.28s ease-out;
+}
+
+@keyframes stemDropAnim {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Horizontal fork crossbar connecting sub-clusters */
+.tree-fork-crossbar {
+  width: 82%;
+  height: 2px;
+  background: linear-gradient(90deg, #f97316, #a855f7);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+  margin: 0 auto;
+  border-radius: 2px;
+  transform-origin: center;
+  animation: crossbarExpandAnim 0.3s ease-out;
+}
+
+@keyframes crossbarExpandAnim {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Symmetrical Sub-clusters Grid (Left & Right 5 & 5 Columns) */
+.tree-subgroups-fork {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: -1px;
+  align-items: stretch;
+}
+
+.tree-subgroup-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+}
+
+/* Vertical connector stem dropping into sub-cluster */
+.subgroup-stem {
+  width: 2px;
+  height: 16px;
+  background: #a855f7;
+  margin: 0 auto;
+  transition: all var(--transition-fast);
+}
+
+.tree-subgroup-cluster:hover .subgroup-stem {
+  background: #f97316;
+  box-shadow: 0 0 8px #f97316;
+}
+
+/* Sub-group Card (Equal Height & Symmetric) */
+.subgroup-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(18, 14, 28, 0.88);
+  border: 1px solid rgba(255, 240, 250, 0.08);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+
+.subgroup-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.subgroup-junction-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 6px #f97316;
+}
+
+.subgroup-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fed7aa;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.subgroup-count {
+  font-size: 0.68rem;
+  color: #8e8499;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Sub-node Leaves with tree connectors */
+.subgroup-leaves-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  padding-left: 10px;
+  border-left: 2px solid rgba(168, 85, 247, 0.3);
+  flex: 1;
+}
+
+.tree-leaf-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Horizontal branch stem connecting vertical tree line to leaf */
+.leaf-branch-stem {
+  position: absolute;
+  left: -10px;
+  width: 8px;
+  height: 2px;
+  background: rgba(168, 85, 247, 0.4);
+  transition: all var(--transition-fast);
+}
+
+.tree-leaf-node:hover .leaf-branch-stem {
+  background: #f97316;
+  box-shadow: 0 0 6px #f97316;
+}
+
+/* Leaf Pill (Refined Compact Height) */
+.leaf-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 240, 250, 0.08);
+  transition: all var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.tree-leaf-node:hover .leaf-pill {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: rgba(249, 115, 22, 0.45);
+  transform: translateX(3px);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.2);
+}
+
+.leaf-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fb923c;
+  box-shadow: 0 0 5px #fb923c;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.tree-leaf-node:hover .leaf-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.leaf-label {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (DESKTOP & MOBILE)
+========================================= */
+
+@media (max-width: 900px) {
+  .skills-tree-graph {
+    padding: 30px 16px 40px;
+  }
+
+  .tree-branches-crossbar {
+    display: none;
+  }
+
+  .branch-connect-stem {
+    display: none;
+  }
+
+  .tree-category-branches {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .branch-column,
+  .branch-column.open {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tree-subgroups-fork {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tree-fork-crossbar {
+    width: 60%;
+  }
+}
+
+/* =========================================
+   LIGHT THEME OVERRIDES (CRISP CONTRAST)
+========================================= */
+[data-theme="white-glass"] .skills-tree-graph {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+  box-shadow: 0 15px 45px rgba(100, 116, 139, 0.12) !important;
+}
+
+[data-theme="white-glass"] .root-node-card {
+  background: #ffffff !important;
+  border: 2px solid #ea580c !important;
+  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.2) !important;
+}
+
+[data-theme="white-glass"] .root-badge-text h3 {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .root-badge-text small {
+  color: #ea580c !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="white-glass"] .root-toggle-symbol {
+  color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .category-branch-node {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 4px 15px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .category-branch-node:hover,
+[data-theme="white-glass"] .category-branch-node.active {
+  background: #ffffff !important;
+  border-color: #ea580c !important;
+  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.2) !important;
+}
+
+[data-theme="white-glass"] .branch-name {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .branch-badge {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .branch-plus-btn {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .subgroup-card {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 6px 20px rgba(100, 116, 139, 0.08) !important;
+}
+
+[data-theme="white-glass"] .subgroup-title {
+  color: #0f172a !important;
+}
+
+[data-theme="white-glass"] .subgroup-count {
+  color: #64748b !important;
+}
+
+[data-theme="white-glass"] .leaf-pill {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+[data-theme="white-glass"] .leaf-pill:hover {
+  background: rgba(249, 115, 22, 0.12) !important;
+  border-color: #ea580c !important;
+}
+
+[data-theme="white-glass"] .leaf-label {
+  color: #0f172a !important;
+  font-weight: 600 !important;
+}
