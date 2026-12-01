@@ -606,19 +606,6 @@ button {
   transform: translateY(-2px);
 }
 
-[data-theme="white-glass"] .btn-live-action.configure {
-  background: #f8fafc !important;
-  border: 1.5px dashed #ea580c !important;
-  color: #ea580c !important;
-  font-weight: 700 !important;
-}
-
-[data-theme="white-glass"] .btn-live-action.configure:hover {
-  background: rgba(249, 115, 22, 0.12) !important;
-  border-color: #ea580c !important;
-  color: #c2410c !important;
-}
-
 /* Skills Section */
 [data-theme="white-glass"] .skills-section {
   background: radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.07), transparent 35%),

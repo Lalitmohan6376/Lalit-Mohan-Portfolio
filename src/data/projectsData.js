@@ -120,5 +120,6 @@ export const projects = [
     description: "An AI agent designed to automate exploratory data analysis, data cleaning, and statistical reporting.",
     technologies: ["Python", "AI Agent", "Pandas", "LLM"],
     github: "https://github.com/Lalitmohan6376/Data-Analyst-Agent",
+    liveUrl: "https://data-analyst-agent-gules.vercel.app",
   },
 ];

@@ -2,25 +2,46 @@ import { useState, useMemo, useEffect } from "react";
 import { projects, categories } from "../data/projectsData";
 import "./Projects.css";
 
-const STORAGE_KEY = "portfolio_project_live_urls";
+const GITHUB_REPOS_API =
+  "https://api.github.com/users/Lalitmohan6376/repos?per_page=100";
+
+function isValidHttpUrl(url) {
+  if (!url || typeof url !== "string") return false;
+  const trimmed = url.trim();
+  return trimmed.startsWith("https://") || trimmed.startsWith("http://");
+}
 
 function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [githubHomepages, setGithubHomepages] = useState({});
 
-  // Load configured live URLs from localStorage
-  const [liveUrls, setLiveUrls] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
+  // Sync admin-controlled live URLs directly from GitHub repository "Website" metadata.
+  // Only the GitHub repo owner (admin) can set or modify a repository's homepage URL.
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchRepoHomepages() {
+      try {
+        const res = await fetch(GITHUB_REPOS_API, { signal: controller.signal });
+        if (!res.ok) return;
+        const repos = await res.json();
+        if (!Array.isArray(repos)) return;
+
+        const map = {};
+        for (const repo of repos) {
+          if (repo?.name && isValidHttpUrl(repo.homepage)) {
+            map[repo.name.toLowerCase()] = repo.homepage.trim();
+          }
+        }
+        setGithubHomepages(map);
+      } catch {
+        // Fallback silently to static liveUrl entries in projectsData.js
+      }
     }
-  });
 
-  // Modal State for URL configuration
-  const [modalOpen, setModalOpen] = useState(false);
-  const [targetProject, setTargetProject] = useState(null);
-  const [inputUrl, setInputUrl] = useState("");
+    fetchRepoHomepages();
+    return () => controller.abort();
+  }, []);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "all") return projects;
@@ -29,58 +50,6 @@ function Projects() {
         p.category === activeCategory || p.secondaryCategory === activeCategory
     );
   }, [activeCategory]);
-
-  const openConfigModal = (project) => {
-    setTargetProject(project);
-    setInputUrl(liveUrls[project.title] || project.liveUrl || "");
-    setModalOpen(true);
-  };
-
-  const handleSaveUrl = (e) => {
-    e.preventDefault();
-    if (!targetProject) return;
-
-    const trimmed = inputUrl.trim();
-    const updated = {
-      ...liveUrls,
-      [targetProject.title]: trimmed,
-    };
-
-    setLiveUrls(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch (err) {
-      console.error("Could not save to localStorage", err);
-    }
-
-    setModalOpen(false);
-    setTargetProject(null);
-    setInputUrl("");
-  };
-
-  const handleRemoveUrl = () => {
-    if (!targetProject) return;
-    const updated = { ...liveUrls };
-    delete updated[targetProject.title];
-    setLiveUrls(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch (err) {
-      console.error(err);
-    }
-    setModalOpen(false);
-  };
-
-  // Close modal on Escape
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && modalOpen) {
-        setModalOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [modalOpen]);
 
   return (
     <section id="projects" className="projects-section">
@@ -117,10 +86,16 @@ function Projects() {
           {filteredProjects.map((project, index) => {
             const isPowerBI =
               project.title.toLowerCase().includes("powerbi") ||
-              project.technologies.some((t) => t.toLowerCase().includes("power bi"));
+              project.technologies.some((t) =>
+                t.toLowerCase().includes("power bi")
+              );
 
-            const configuredUrl = !isPowerBI ? (liveUrls[project.title] || project.liveUrl) : null;
-            const hasLiveUrl = !!configuredUrl;
+            const liveUrl = !isPowerBI
+              ? project.liveUrl ||
+                githubHomepages[project.title.toLowerCase()] ||
+                null
+              : null;
+            const hasLiveUrl = isValidHttpUrl(liveUrl);
 
             return (
               <article
@@ -162,14 +137,14 @@ function Projects() {
                   ))}
                 </div>
 
-                {/* Card Action Buttons: View on GitHub & Configurable View Live (Excluded for Power BI) */}
+                {/* Card Action Buttons: Read-only direct links for visitors (no public editing) */}
                 <div className="project-footer">
                   <div className="footer-status-row">
                     <span className="project-status">
                       <i className="status-dot-inner"></i>
                       Project
                     </span>
-                    {!isPowerBI && hasLiveUrl && (
+                    {hasLiveUrl && (
                       <span className="live-deployed-badge">
                         <span className="live-dot-beacon"></span>
                         Deployed
@@ -177,8 +152,11 @@ function Projects() {
                     )}
                   </div>
 
-                  <div className={`project-actions-row ${isPowerBI ? "single-action" : ""}`}>
-                    {/* View on GitHub Button */}
+                  <div
+                    className={`project-actions-row ${
+                      !hasLiveUrl ? "single-action" : ""
+                    }`}
+                  >
                     <a
                       href={project.github}
                       target="_blank"
@@ -189,38 +167,18 @@ function Projects() {
                       <span className="btn-arrow-motion">↗</span>
                     </a>
 
-                    {/* View Live / Secure Locked Live Button - Power BI dashboards NEVER have live option */}
-                    {!isPowerBI && (
-                      hasLiveUrl ? (
-                        <a
-                          href={configuredUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-live-action active shine-effect"
-                          title={`View live demo of ${project.title}`}
-                          onClick={(e) => {
-                            if (e.altKey) {
-                              e.preventDefault();
-                              openConfigModal(project);
-                            }
-                          }}
-                        >
-                          <span className="live-globe">🌐</span>
-                          <span>View Live</span>
-                          <span className="btn-arrow-motion">↗</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          className="btn-live-action configure shine-effect"
-                          onClick={() => openConfigModal(project)}
-                          title="Configure and lock live demo URL"
-                        >
-                          <span className="live-globe">🌐</span>
-                          <span>View Live</span>
-                          <span className="config-lock-icon">🔒</span>
-                        </button>
-                      )
+                    {hasLiveUrl && (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-live-action active shine-effect"
+                        title={`View live demo of ${project.title}`}
+                      >
+                        <span className="live-globe">🌐</span>
+                        <span>View Live</span>
+                        <span className="btn-arrow-motion">↗</span>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -229,86 +187,6 @@ function Projects() {
           })}
         </div>
       </div>
-
-      {/* Configurable Live URL Modal Popup (Secure & Locked) */}
-      {modalOpen && (
-        <div className="url-modal-overlay" onClick={() => setModalOpen(false)}>
-          <div
-            className="url-modal-box glass-box shine-effect"
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-          >
-            <div className="modal-header">
-              <div className="modal-title-wrap">
-                <span className="modal-icon">🌐</span>
-                <div>
-                  <h3>Configure Live Demo URL</h3>
-                  <p className="modal-project-name">{targetProject?.title}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                className="modal-close-btn"
-                onClick={() => setModalOpen(false)}
-                aria-label="Close dialog"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveUrl} className="modal-form">
-              <label htmlFor="live-url-input" className="modal-label">
-                Enter your live deployed application URL:
-              </label>
-
-              <div className="modal-input-wrap">
-                <input
-                  id="live-url-input"
-                  type="url"
-                  required
-                  placeholder="https://your-deployed-app.vercel.app"
-                  value={inputUrl}
-                  onChange={(e) => setInputUrl(e.target.value)}
-                  autoFocus
-                />
-              </div>
-
-              <div className="modal-security-badge">
-                <span className="security-icon">🔒</span>
-                <span>
-                  <strong>Locked &amp; Tamper-Proof:</strong> Once saved, this URL
-                  is locked permanently and visitors cannot edit or remove it.
-                </span>
-              </div>
-
-              <div className="modal-actions">
-                {liveUrls[targetProject?.title] && (
-                  <button
-                    type="button"
-                    className="modal-btn-remove"
-                    onClick={handleRemoveUrl}
-                  >
-                    Remove URL
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  className="modal-btn-cancel"
-                  onClick={() => setModalOpen(false)}
-                >
-                  Cancel
-                </button>
-
-                <button type="submit" className="modal-btn-save">
-                  Save &amp; Lock URL
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
