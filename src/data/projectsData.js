@@ -70,6 +70,14 @@ export const projects = [
 
   // --- Deep Learning ---
   {
+    title: "Brain-Tumor-Detection",
+    category: "dl",
+    description: "Deep learning system using MobileNetV2, TensorFlow, and Grad-CAM heatmaps to classify brain MRI scans into four categories.",
+    technologies: ["Python", "TensorFlow", "Keras", "MobileNetV2", "Grad-CAM"],
+    github: "https://github.com/Lalitmohan6376/Brain-Tumor-Detection",
+    liveUrl: "https://brain-tumor-detection-hazel.vercel.app/",
+  },
+  {
     title: "Credit-card-fraud-detection-",
     category: "dl",
     description: "Deep learning and machine learning models detecting fraudulent credit card transactions handling extreme class imbalance.",
