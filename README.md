@@ -1,4 +1,4 @@
-# Lalit Mohan — AI & Machine Learning Engineer Portfolios
+# Lalit Mohan — AI & Machine Learning Engineer Portfolio
 
 A modern, responsive portfolio engineered with React and Vite. Built with a warm luxury frosted glassmorphism aesthetic, featuring real-time interactive developer features, custom tree graphs, and dual dark/light themes.
 
