@@ -21,6 +21,7 @@ export const projects = [
     description: "An AI agent to analyze database queries, suggest index optimizations, and enhance execution performance.",
     technologies: ["Python", "AI Agent", "SQL", "Database Tuning"],
     github: "https://github.com/Lalitmohan6376/Database-Optimizer-Agent",
+    liveUrl: "https://database-optimizer-agent.vercel.app/",
   },
   {
     title: "gemma-3-1b-python-explainer-sft",
@@ -37,6 +38,7 @@ export const projects = [
     description: "A machine learning based support ticket system using NLP models to classify, prioritize, and route customer tickets.",
     technologies: ["Python", "Machine Learning", "NLP", "Flask", "Classification"],
     github: "https://github.com/Lalitmohan6376/AI-Support-Ticket-System",
+    liveUrl: "https://ai-support-ticket-system-rho.vercel.app/",
   },
   {
     title: "Database-optimzer-models",
