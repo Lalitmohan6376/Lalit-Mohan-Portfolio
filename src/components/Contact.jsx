@@ -10,25 +10,29 @@ function Contact() {
       title: "Data Analyst",
       subtitle: "SQL · Python · Power BI",
       icon: "DA",
-      file: "/resume.pdf",
+      file: "/resumes/Lalit_Mohan_Data_Analyst_Resume.pdf",
+      downloadName: "Lalit_Mohan_Data_Analyst_Resume.pdf",
     },
     {
       title: "Machine Learning Engineer",
       subtitle: "ML Models · Scikit-learn",
       icon: "ML",
-      file: "/resume.pdf",
+      file: "/resumes/Lalit_Mohan_Machine_Learning_Engineer_Resume.pdf",
+      downloadName: "Lalit_Mohan_Machine_Learning_Engineer_Resume.pdf",
     },
     {
       title: "Deep Learning Engineer",
       subtitle: "TensorFlow · Keras · PyTorch",
       icon: "DL",
-      file: "/resume.pdf",
+      file: "/resumes/Lalit_Mohan_Deep_Learning_Engineer_Resume.pdf",
+      downloadName: "Lalit_Mohan_Deep_Learning_Engineer_Resume.pdf",
     },
     {
       title: "AI Engineer",
       subtitle: "AI Applications · Agents · NLP",
       icon: "AI",
-      file: "/resume.pdf",
+      file: "/resumes/Lalit_Mohan_AI_Engineer_Resume.pdf",
+      downloadName: "Lalit_Mohan_AI_Engineer_Resume.pdf",
     },
   ];
 
@@ -138,7 +142,7 @@ function Contact() {
                   {resumes.map((resume, index) => (
                     <a
                       href={resume.file}
-                      download
+                      download={resume.downloadName}
                       className={`resume-node resume-node-${index + 1} shine-effect`}
                       key={resume.title}
                     >
