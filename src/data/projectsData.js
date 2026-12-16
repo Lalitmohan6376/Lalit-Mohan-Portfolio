@@ -33,6 +33,14 @@ export const projects = [
 
   // --- Machine Learning ---
   {
+    title: "Database-ML-Suite",
+    category: "ml",
+    description: "Unified ML web application combining Random Forest models for database anomaly detection, query execution time, and vector index throughput.",
+    technologies: ["Python", "Scikit-learn", "Random Forest", "Flask", "React"],
+    github: "https://github.com/Lalitmohan6376/Database-ML-Suite",
+    liveUrl: "https://database-ml-suite.vercel.app",
+  },
+  {
     title: "AI-Support-Ticket-System",
     category: "ml",
     description: "A machine learning based support ticket system using NLP models to classify, prioritize, and route customer tickets.",
@@ -71,6 +79,14 @@ export const projects = [
   },
 
   // --- Deep Learning ---
+  {
+    title: "multimodal-deepfake-detection",
+    category: "dl",
+    description: "Multimodal deepfake detection platform combining a Transfer Learning MobileNetV2 image classifier and a 40-band MFCC neural audio classifier.",
+    technologies: ["Python", "TensorFlow", "Keras", "MobileNetV2", "Flask"],
+    github: "https://github.com/Lalitmohan6376/multimodal-deepfake-detection",
+    liveUrl: "https://multimodal-deepfake-detection-front.vercel.app",
+  },
   {
     title: "Brain-Tumor-Detection",
     category: "dl",
